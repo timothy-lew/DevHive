@@ -187,11 +187,14 @@ export class PipelineRunner {
   private async finalise(runId: string, options: { noGit?: boolean }): Promise<void> {
     const run = await this.store.load(runId)
 
-    await this.worktree.mergeAll(runId, run.implementations ?? [], this.projectRoot)
+    const outputDir = join(this.projectRoot, 'run', runId)
+    await mkdir(outputDir, { recursive: true })
+
+    await this.worktree.mergeAll(runId, run.implementations ?? [], outputDir)
 
     if (run.tests) {
       for (const file of run.tests.files) {
-        const dest = join(this.projectRoot, file.path)
+        const dest = join(outputDir, file.path)
         await mkdir(dirname(dest), { recursive: true })
         await writeFile(dest, file.content, 'utf8')
       }

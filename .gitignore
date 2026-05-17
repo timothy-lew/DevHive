@@ -3,4 +3,5 @@ dist/
 .devhive/runs/
 .devhive/worktrees/
 docs/superpowers/
+run/
 *.js.map
