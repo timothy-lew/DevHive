@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.devhive/runs/
+.devhive/worktrees/
+docs/superpowers/
+*.js.map

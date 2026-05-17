@@ -1,0 +1,30 @@
+{
+  "name": "devhive",
+  "version": "0.1.0",
+  "description": "AI agent swarm that turns a PRD into committed code",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "bin": { "devhive": "./dist/cli/index.js" },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.96.0",
+    "boxen": "^8.0.1",
+    "commander": "^14.0.3",
+    "js-yaml": "^4.1.0",
+    "log-update": "^6.1.0",
+    "nanoid": "^5.1.5",
+    "openai": "^4.90.0",
+    "p-limit": "^6.2.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
