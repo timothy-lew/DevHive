@@ -1,5 +1,5 @@
 // tests/llm/anthropic.test.ts
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { AnthropicProvider } from '../../src/llm/anthropic.js'
 
 vi.mock('@anthropic-ai/sdk', () => {
@@ -33,6 +33,19 @@ describe('AnthropicProvider', () => {
     ;(Anthropic as ReturnType<typeof vi.fn>).mockImplementationOnce(() => ({
       messages: {
         create: vi.fn().mockResolvedValue({ content: [{ type: 'image' }] }),
+      },
+    }))
+    const provider = new AnthropicProvider('sk-test', 'claude-sonnet-4-6')
+    await expect(
+      provider.complete('sys', [{ role: 'user', content: 'hi' }])
+    ).rejects.toThrow('Unexpected non-text response from Anthropic')
+  })
+
+  it('throws when response has empty content array', async () => {
+    const { default: Anthropic } = await import('@anthropic-ai/sdk')
+    ;(Anthropic as ReturnType<typeof vi.fn>).mockImplementationOnce(() => ({
+      messages: {
+        create: vi.fn().mockResolvedValue({ content: [] }),
       },
     }))
     const provider = new AnthropicProvider('sk-test', 'claude-sonnet-4-6')
